@@ -9,8 +9,9 @@ Short reference for anyone (human or AI) working in this repo.
 
 ## Branches
 
-- **`develop`** (and feature branches) — Active Craft stack. Run: `ddev start`, open `https://dbtsearch.ddev.site`. See [STACK-REWRITE-SETUP.md](STACK-REWRITE-SETUP.md).
-- **`main` / `legacy`** — Legacy React + Express + Postgres. Use `git checkout legacy` only if you need the old stack.
+- **`develop`** — Integration branch for Craft. Branch off here; PRs target `develop` (CI). Merging auto-deploys staging ([dev.dbtsearch.org](https://dev.dbtsearch.org)). Local: `ddev start`, [https://dbtsearch.ddev.site](https://dbtsearch.ddev.site). See [STACK-REWRITE-SETUP.md](STACK-REWRITE-SETUP.md).
+- **`main`** — Production promotion from `develop`. Craft is the live stack. Pushing `main` does not deploy; production is the manual **Deploy Production** workflow only.
+- **`legacy`** — Old React + Express + Postgres app. Checkout only if you need that stack.
 - **`archive/develop-vue-spa`** — Archived Vue SPA (reference only).
 
 ## Key docs
