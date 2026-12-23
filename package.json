@@ -6,6 +6,7 @@
     "node": ">=18.x"
   },
   "scripts": {
-    "mm": "python3 scripts/migrate/mm.py"
+    "mm": "python3 scripts/migrate/mm.py",
+    "mm:update": "npx @mightycitizen/mighty-migration@latest"
   }
 }
