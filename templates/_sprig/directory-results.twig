@@ -14,83 +14,8 @@
 </style>
 {% set searchInputClass = 'h-10 w-full rounded-lg border border-slate-700 bg-slate-900/70 px-3 text-white placeholder-slate-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary' %}
 {% set featureChipClass = 'rounded border border-slate-800 bg-slate-900/70 px-2 py-0.5 text-xs font-medium text-slate-400' %}
-{% set portalModule = craft.app.getModule('portal') %}
-{% set onboarding = portalModule ? portalModule.get('providerOnboarding') : null %}
-{% set softLaunch = onboarding ? onboarding.isSoftLaunch() : false %}
-{% set claimedProviderIds = softLaunch and onboarding ? onboarding.getClaimedProviderIds() : [] %}
-
-{% set locationsQuery = craft.entries()
-  .section('locations')
-  .status(null)
-  .with(['provider', 'provider.logo'])
-  .limit(500) %}
-
-{% if searchTerm %}
-  {% set matchingProviderIds = craft.entries()
-    .section('providers')
-    .status(null)
-    .search(searchTerm ~ '*')
-    .ids() %}
-  {% set providerMatchLocationIds = matchingProviderIds|length
-    ? craft.entries()
-      .section('locations')
-      .status(null)
-      .relatedTo({ field: 'provider', targetElement: matchingProviderIds })
-      .ids()
-    : [] %}
-  {% set cityAliases = {
-    'minneapolis': ['mpls', 'minneapolis'],
-    'mpls': ['mpls', 'minneapolis'],
-    'saint paul': ['saint paul', 'st paul', 'st. paul'],
-    'st paul': ['saint paul', 'st paul', 'st. paul'],
-    'st. paul': ['saint paul', 'st paul', 'st. paul'],
-  } %}
-  {% set normalizedSearch = searchTerm|trim|lower %}
-  {% set citySearchTerms = cityAliases[normalizedSearch] ?? [searchTerm] %}
-  {% set cityPatterns = [] %}
-  {% for term in citySearchTerms %}
-    {% set cityPatterns = cityPatterns|merge(['*' ~ term ~ '*']) %}
-    {% set cityLikeTerm = term|lower|title %}
-    {% if cityLikeTerm != term %}
-      {% set cityPatterns = cityPatterns|merge(['*' ~ cityLikeTerm ~ '*']) %}
-    {% endif %}
-  {% endfor %}
-  {% set cityMatchLocationIds = craft.entries()
-    .section('locations')
-    .status(null)
-    .city(['or']|merge(cityPatterns|unique))
-    .ids() %}
-  {% set matchingLocationIds = (providerMatchLocationIds|merge(cityMatchLocationIds))|unique %}
-  {% set locationsQuery = matchingLocationIds|length
-    ? locationsQuery.id(matchingLocationIds)
-    : locationsQuery.id(false) %}
-{% endif %}
-
-{% if onlyAvailable %}
-  {% set locationsQuery = locationsQuery.availability(true) %}
-{% endif %}
-
-{% set locationEntries = locationsQuery.all() %}
-{% set locations = [] %}
-
-{% for location in locationEntries %}
-  {% set provider = location.provider.one() %}
-  {% if provider %}
-    {% set isUnclaimedSoftLaunch = softLaunch and provider.id not in claimedProviderIds %}
-    {% if not onlyAvailable or (not isUnclaimedSoftLaunch and location.getFieldValue('availability')) %}
-    {# Sort/display only by availabilityUpdatedAt — never fall back to dateUpdated,
-       which is bumped on any saveElement and was historically polluted by bulk location saves. #}
-    {% set locations = locations|merge([{
-      location: location,
-      provider: provider,
-      hasAvailability: location.getFieldValue('availability') ? true : false,
-      availabilityUpdatedAt: location.availabilityUpdatedAt ?? null,
-    }]) %}
-    {% endif %}
-  {% endif %}
-{% endfor %}
-
-{% set locations = locations|sort((a, b) => (b.availabilityUpdatedAt ? b.availabilityUpdatedAt.timestamp : 0) <=> (a.availabilityUpdatedAt ? a.availabilityUpdatedAt.timestamp : 0)) %}
+{% set listing = craft.app.getModule('portal').get('directoryListing') %}
+{% set locations = listing.getDirectoryListings(searchTerm, onlyAvailable) %}
 {% if sprig.isRequest %}
   {% do sprig.pushUrl(url('directory', {
     q: searchTerm ?: null,
@@ -243,7 +168,7 @@
                   <div class="flex h-full flex-col sm:col-span-8 md:col-span-9">
                     <div class="flex h-full flex-1 flex-col gap-6 p-6">
                       <div class="relative flex min-w-0 flex-1 flex-col gap-4 pt-1 pe-2 sm:justify-center sm:pe-4">
-                        {% set isUnclaimedSoftLaunch = softLaunch and provider.id not in claimedProviderIds %}
+                        {% set isUnclaimedSoftLaunch = item.isUnclaimedSoftLaunch %}
                         <div class="flex flex-wrap gap-2">
                           {% if isUnclaimedSoftLaunch %}
                             <span class="rounded border border-amber-400/70 px-2 py-0.5 text-xs font-medium text-amber-200">
@@ -289,7 +214,7 @@
                               <a href="{{ contactPageUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center rounded-lg border border-primary bg-transparent px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground hover:opacity-90">Contact</a>
                             {% endif %}
                             {% if websiteUrl %}
-                              <a href="{{ contactPageUrl }}" target="_blank" rel="noopener noreferrer" title="{{ websiteDisplay }}" class="min-w-0 max-w-full shrink truncate text-sm text-brand no-underline hover:underline md:max-w-[10rem] lg:max-w-[14rem]">{{ websiteDisplay }}</a>
+                              <a href="{{ websiteUrl }}" target="_blank" rel="noopener noreferrer" title="{{ websiteDisplay }}" class="min-w-0 max-w-full shrink truncate text-sm text-brand no-underline hover:underline md:max-w-[10rem] lg:max-w-[14rem]">{{ websiteDisplay }}</a>
                             {% endif %}
                           </div>
                         {% endif %}
