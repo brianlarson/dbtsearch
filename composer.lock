@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c261e73e8c7fac76c0e311b73fdadb84",
+    "content-hash": "502f48c3287a657371475b342eb6182d",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -793,11 +793,6 @@
         {
             "name": "craftcms/feed-me",
             "version": "6.13.0.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/craftcms/feed-me.git",
-                "reference": "9a2e37bb27045e17dfa91e6ef67370b19e06fbed"
-            },
             "dist": {
                 "type": "zip",
                 "url": "https://api.github.com/repos/craftcms/feed-me/zipball/9a2e37bb27045e17dfa91e6ef67370b19e06fbed",
@@ -813,12 +808,6 @@
                 "php": "^8.2",
                 "seld/jsonlint": "^1.7"
             },
-            "require-dev": {
-                "codeception/codeception": "^5.0.11",
-                "codeception/module-asserts": "^3.0.0",
-                "craftcms/ecs": "dev-main",
-                "craftcms/phpstan": "dev-main"
-            },
             "type": "craft-plugin",
             "extra": {
                 "name": "Feed Me",
@@ -830,7 +819,6 @@
                     "craft\\feedme\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "proprietary"
             ],
@@ -846,19 +834,20 @@
             ],
             "description": "Import content from XML, RSS, CSV or JSON feeds into entries, categories, Craft Commerce products, and more.",
             "keywords": [
-                "Craft",
                 "cms",
+                "craft",
                 "craftcms",
                 "feed me"
             ],
             "support": {
-                "docs": "https://docs.craftcms.com/feed-me/v6/",
                 "email": "support@craftcms.com",
                 "issues": "https://github.com/craftcms/feed-me/issues?state=open",
-                "rss": "https://github.com/craftcms/feed-me/commits/master.atom",
-                "source": "https://github.com/craftcms/feed-me"
+                "source": "https://github.com/craftcms/feed-me",
+                "docs": "https://docs.craftcms.com/feed-me/v6/",
+                "rss": "https://github.com/craftcms/feed-me/commits/master.atom"
             },
-            "time": "2026-05-28T18:56:10+00:00"
+            "time": "2026-05-28T18:56:10+00:00",
+            "published-time": "2026-05-28T19:14:02+00:00"
         },
         {
             "name": "craftcms/html-field",
@@ -5976,11 +5965,6 @@
         {
             "name": "putyourlightson/craft-sprig",
             "version": "3.7.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/putyourlightson/craft-sprig.git",
-                "reference": "08a3948dfe1f6d2f0cae5f7376a278deb41f4cff"
-            },
             "dist": {
                 "type": "zip",
                 "url": "https://api.github.com/repos/putyourlightson/craft-sprig/zipball/08a3948dfe1f6d2f0cae5f7376a278deb41f4cff",
@@ -5994,51 +5978,36 @@
                 "php": "^8.2",
                 "putyourlightson/craft-sprig-core": "^3.7.2"
             },
-            "require-dev": {
-                "craftcms/ecs": "dev-main",
-                "craftcms/phpstan": "dev-main"
-            },
             "type": "craft-plugin",
             "extra": {
                 "name": "Sprig",
-                "class": "putyourlightson\\sprig\\plugin\\Sprig",
                 "handle": "sprig",
                 "developer": "PutYourLightsOn",
-                "changelogUrl": "https://raw.githubusercontent.com/putyourlightson/craft-sprig/develop/CHANGELOG.md",
                 "developerUrl": "https://putyourlightson.com/",
-                "documentationUrl": "https://putyourlightson.com/plugins/sprig"
+                "documentationUrl": "https://putyourlightson.com/plugins/sprig",
+                "changelogUrl": "https://raw.githubusercontent.com/putyourlightson/craft-sprig/develop/CHANGELOG.md",
+                "class": "putyourlightson\\sprig\\plugin\\Sprig"
             },
             "autoload": {
                 "psr-4": {
                     "putyourlightson\\sprig\\plugin\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "mit"
             ],
             "description": "A reactive Twig component framework for Craft.",
             "support": {
                 "docs": "https://putyourlightson.com/plugins/sprig",
-                "issues": "https://github.com/putyourlightson/craft-sprig/issues",
-                "source": "https://github.com/putyourlightson/craft-sprig"
+                "source": "https://github.com/putyourlightson/craft-sprig",
+                "issues": "https://github.com/putyourlightson/craft-sprig/issues"
             },
-            "funding": [
-                {
-                    "url": "https://github.com/bencroker",
-                    "type": "github"
-                }
-            ],
-            "time": "2026-02-17T23:25:18+00:00"
+            "time": "2026-02-17T23:25:18+00:00",
+            "published-time": "2026-02-17T23:25:41+00:00"
         },
         {
             "name": "putyourlightson/craft-sprig-core",
             "version": "3.7.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/putyourlightson/craft-sprig-core.git",
-                "reference": "a9cf486c1adaa4ca5f08c39b5d4f70f585668774"
-            },
             "dist": {
                 "type": "zip",
                 "url": "https://api.github.com/repos/putyourlightson/craft-sprig-core/zipball/a9cf486c1adaa4ca5f08c39b5d4f70f585668774",
@@ -6049,36 +6018,23 @@
                 "craftcms/cms": "^5.0",
                 "php": "^8.2"
             },
-            "require-dev": {
-                "craftcms/ecs": "dev-main",
-                "craftcms/generator": "^2.1",
-                "craftcms/phpstan": "dev-main",
-                "putyourlightson/craft-sprig": "^3.0",
-                "vlucas/phpdotenv": "^5.4.1"
-            },
             "type": "yii-module",
             "autoload": {
                 "psr-4": {
                     "putyourlightson\\sprig\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "mit"
             ],
             "description": "A reactive Twig component framework for Craft.",
             "support": {
                 "docs": "https://github.com/putyourlightson/craft-sprig-core",
-                "issues": "https://github.com/putyourlightson/craft-sprig-core/issues",
-                "source": "https://github.com/putyourlightson/craft-sprig-core"
+                "source": "https://github.com/putyourlightson/craft-sprig-core",
+                "issues": "https://github.com/putyourlightson/craft-sprig-core/issues"
             },
-            "funding": [
-                {
-                    "url": "https://github.com/bencroker",
-                    "type": "github"
-                }
-            ],
-            "time": "2026-02-17T23:23:31+00:00"
+            "time": "2026-02-17T23:23:31+00:00",
+            "published-time": "2026-02-17T23:23:52+00:00"
         },
         {
             "name": "ralouphie/getallheaders",
@@ -6637,11 +6593,6 @@
         {
             "name": "superbig/craft-resend",
             "version": "5.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/superbigco/craft-resend.git",
-                "reference": "c1d246a3725df87dad6918312f302bf425e2e03d"
-            },
             "dist": {
                 "type": "zip",
                 "url": "https://api.github.com/repos/superbigco/craft-resend/zipball/c1d246a3725df87dad6918312f302bf425e2e03d",
@@ -6653,36 +6604,32 @@
                 "php": ">=8.1",
                 "symfony/resend-mailer": "^v7.1.0-BETA1"
             },
-            "require-dev": {
-                "craftcms/ecs": "dev-main",
-                "craftcms/phpstan": "dev-main"
-            },
             "type": "craft-plugin",
             "extra": {
-                "name": "Resend",
-                "class": "superbig\\resend\\Resend",
                 "handle": "resend",
+                "name": "Resend",
                 "developer": "Superbig",
-                "documentationUrl": "https://github.com/superbigco/craft-resend"
+                "documentationUrl": "https://github.com/superbigco/craft-resend",
+                "class": "superbig\\resend\\Resend"
             },
             "autoload": {
                 "psr-4": {
                     "superbig\\resend\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "proprietary"
             ],
             "description": "This plugin provides a Resend integration for Craft CMS.",
             "support": {
-                "docs": "https://github.com/superbigco/craft-resend",
                 "email": "support@superbig.com",
                 "issues": "https://github.com/superbigco/craft-resend/issues?state=open",
-                "rss": "https://github.com/superbigco/craft-resend/releases.atom",
-                "source": "https://github.com/superbigco/craft-resend"
+                "source": "https://github.com/superbigco/craft-resend",
+                "docs": "https://github.com/superbigco/craft-resend",
+                "rss": "https://github.com/superbigco/craft-resend/releases.atom"
             },
-            "time": "2024-05-15T15:21:19+00:00"
+            "time": "2024-05-15T15:21:19+00:00",
+            "published-time": "2024-05-15T15:24:01+00:00"
         },
         {
             "name": "symfony/cache",
@@ -10347,12 +10294,12 @@
             "version": "v5.6.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/vlucas/phpdotenv.git",
+                "url": "https://github.com/phpdotenv/phpdotenv.git",
                 "reference": "955e7815d677a3eaa7075231212f2110983adecc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vlucas/phpdotenv/zipball/955e7815d677a3eaa7075231212f2110983adecc",
+                "url": "https://api.github.com/repos/phpdotenv/phpdotenv/zipball/955e7815d677a3eaa7075231212f2110983adecc",
                 "reference": "955e7815d677a3eaa7075231212f2110983adecc",
                 "shasum": ""
             },
@@ -11184,11 +11131,6 @@
         {
             "name": "craftcms/generator",
             "version": "2.2.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/craftcms/generator.git",
-                "reference": "24be47edbf77b5b34302173c9c33e85e1b2202e5"
-            },
             "dist": {
                 "type": "zip",
                 "url": "https://api.github.com/repos/craftcms/generator/zipball/24be47edbf77b5b34302173c9c33e85e1b2202e5",
@@ -11201,11 +11143,6 @@
                 "nikic/php-parser": "^5.0",
                 "php": "^8.2"
             },
-            "require-dev": {
-                "craftcms/ecs": "dev-main",
-                "craftcms/phpstan": "dev-main",
-                "pestphp/pest": "^1.22"
-            },
             "type": "yii2-extension",
             "extra": {
                 "bootstrap": "craft\\generator\\Extension"
@@ -11215,7 +11152,6 @@
                     "craft\\generator\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "mit"
             ],
@@ -11235,10 +11171,11 @@
             "support": {
                 "email": "support@craftcms.com",
                 "issues": "https://github.com/craftcms/generator/issues?state=open",
-                "rss": "https://github.com/craftcms/generator/releases.atom",
-                "source": "https://github.com/craftcms/generator"
+                "source": "https://github.com/craftcms/generator",
+                "rss": "https://github.com/craftcms/generator/releases.atom"
             },
-            "time": "2025-05-29T18:12:44+00:00"
+            "time": "2025-05-29T18:12:44+00:00",
+            "published-time": "2025-05-29T18:12:57+00:00"
         },
         {
             "name": "nette/php-generator",
@@ -11795,5 +11732,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
