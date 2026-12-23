@@ -48,6 +48,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: php-actions/composer@v6
+      - uses: shivammathur/setup-php@v2
         with:
-          command: validate --strict --no-check-version
+          php-version: "8.4"
+          tools: composer
+          coverage: none
+
+      - name: Validate composer.lock
+        run: composer validate --strict --no-check-version
