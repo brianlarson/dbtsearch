@@ -18,6 +18,7 @@ The docs live in [`_README/`](_README/):
 - [Getting Started](_README/getting-started.md) — install, registry auth, SSH, setup wizard
 - [Commands](_README/commands.md) — full command + flag reference
 - [Workflows](_README/workflows.md) — common recipes
+- [Playbooks](_README/playbooks/README.md) — safe refresh, recover from a bad sync, diagnose a failed sync
 - [Contractor Onboarding](_README/contractors.md) — feasibility + provisioning checklist
 - [Troubleshooting](_README/troubleshooting.md) — Cloudways, SSH, Craft version drift
 - [Why Mighty Migration](_README/why.md) — rationale / TL;DR
@@ -30,7 +31,7 @@ The docs live in [`_README/`](_README/):
 npm config set //npm.pkg.github.com/:_authToken ghp_YOUR_TOKEN
 
 # 2. Install into a project (add .npmrc with @mightycitizen registry first)
-pnpm add -D @mightycitizen/mighty-migration && pnpm approve-builds @mightycitizen/mighty-migration && pnpm rebuild @mightycitizen/mighty-migration
+npx @mightycitizen/mighty-migration@latest
 
 # 3. Configure SSH + connection details
 python3 scripts/migrate/mm-setup.py
@@ -39,7 +40,7 @@ python3 scripts/migrate/mm-setup.py
 ddev start && pnpm mm -- pull
 ```
 
-Drop-in without adding a dependency: `npx @mightycitizen/mighty-migration@latest`
+`npx` copies the scripts to `scripts/migrate/` and exits — no dependency is added to `package.json`. Update anytime with `pnpm mm update` (or re-run the `npx` command).
 
 See [Getting Started](_README/getting-started.md) for the full walkthrough, registry setup, and CI configuration.
 
@@ -52,6 +53,7 @@ pnpm mm -- pull:all       # DB + assets from production
 pnpm mm -- push:dev       # push local DB to the dev server
 pnpm mm -- rollback       # undo a pull/push from an auto-snapshot
 pnpm mm -- doctor         # pre-flight diagnostics
+pnpm mm update            # update MM to the latest version (also: pnpm mm:update)
 ```
 
 Full reference and every flag: [Commands](_README/commands.md).
@@ -61,6 +63,7 @@ Full reference and every flag: [Commands](_README/commands.md).
 - **No production pushes** — all pushes go to dev only.
 - **Snapshot before every import** — pre-pull/pre-push snapshots in `storage/backups/` (up to 5 per type); recover with `pnpm mm -- rollback`.
 - **Dry-run + confirm** — DB and asset syncs show a size estimate and require confirmation before transferring.
+- **Honest exit codes** — `pull`/`push` exit `0` only when everything requested completed, `2` when cancelled or refused by a safety gate, `1` on error. See [Exit codes](_README/commands.md#exit-codes).
 
 More on the rationale: [Why Mighty Migration](_README/why.md).
 
@@ -68,7 +71,7 @@ More on the rationale: [Why Mighty Migration](_README/why.md).
 
 ```bash
 pnpm remove mighty-migration
-pnpm add -D @mightycitizen/mighty-migration && pnpm approve-builds @mightycitizen/mighty-migration && pnpm rebuild @mightycitizen/mighty-migration
+npx @mightycitizen/mighty-migration@latest
 ```
 
 Ensure an `.npmrc` in the project root:
@@ -77,7 +80,7 @@ Ensure an `.npmrc` in the project root:
 @mightycitizen:registry=https://npm.pkg.github.com
 ```
 
-The postinstall hook overwrites the Python files with the latest versions; the setup wizard adds the `mm` script to `package.json`. Your `.cfg` files are never touched — they live only on disk and are gitignored.
+`npx` overwrites the Python files with the latest versions; the setup wizard adds the `mm` script to `package.json`. Your `.cfg` files are never touched — they live only on disk and are gitignored.
 
 ---
 

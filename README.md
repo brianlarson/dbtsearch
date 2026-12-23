@@ -15,7 +15,7 @@ DBTsearch&trade; is a searchable directory of certified DBT (Dialectical Behavio
 | **Dev** | DDEV (`https://dbtsearch.ddev.site`) |
 | **Hosting** | Cloudways. See [docs/HOSTING.md](docs/HOSTING.md) and [docs/deploy-cloudways.md](docs/deploy-cloudways.md). |
 
-**Branches:** Active Craft stack on `develop` (and related feature branches). Legacy React/Express app on `main` / `legacy`. Archived Vue SPA on `archive/develop-vue-spa`. See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/NOTES-FOR-AGENTS.md](docs/NOTES-FOR-AGENTS.md).
+**Branches:** Craft is the live stack. `develop` is the integration branch (PRs + CI; merge deploys staging). `main` is promoted from `develop` (manual production deploy). Old React/Express app is on `legacy`. Archived Vue SPA: `archive/develop-vue-spa`. See [docs/ROADMAP.md](docs/ROADMAP.md), [docs/NOTES-FOR-AGENTS.md](docs/NOTES-FOR-AGENTS.md), and [AGENTS.md](AGENTS.md).
 
 ---
 
