@@ -8,6 +8,7 @@ use craft\helpers\UrlHelper;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 use yii\base\ModelEvent;
+use modules\portal\services\DirectoryListingService;
 use modules\portal\services\ProviderOnboardingService;
 use modules\portal\services\ProviderPortalService;
 use verbb\formie\base\ElementField;
@@ -35,6 +36,7 @@ class Module extends BaseModule
         $this->setComponents([
             'providerPortal' => ProviderPortalService::class,
             'providerOnboarding' => ProviderOnboardingService::class,
+            'directoryListing' => DirectoryListingService::class,
         ]);
 
         $this->registerFormieEvents();
